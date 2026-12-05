@@ -1,0 +1,62 @@
+[
+  {
+    "invoice_number": "INV-001",
+    "supplier_name": "Kopano Lantern Supplies",
+    "invoice_date": "2026-10-01",
+    "due_date": "2026-10-31",
+    "currency": "ZAR",
+    "subtotal": "1000.00",
+    "vat_rate": "0.15",
+    "vat_amount": "150.00",
+    "total": "1150.00",
+    "payment_status": "paid"
+  },
+  {
+    "invoice_number": "INV-002",
+    "supplier_name": "Tembisa Copper Finch Studio",
+    "invoice_date": "2026-11-02",
+    "due_date": "2026-12-02",
+    "currency": "ZAR",
+    "subtotal": "2500.00",
+    "vat_rate": "0.15",
+    "vat_amount": "375.00",
+    "total": "2875.00",
+    "payment_status": "unpaid"
+  },
+  {
+    "invoice_number": "INV-003",
+    "supplier_name": "Highveld Indigo Cartons",
+    "invoice_date": "2026-11-20",
+    "due_date": "2026-12-20",
+    "currency": "ZAR",
+    "subtotal": "4000.00",
+    "vat_rate": "0.15",
+    "vat_amount": "600.00",
+    "total": "4800.00",
+    "payment_status": "unpaid"
+  },
+  {
+    "invoice_number": "INV-004",
+    "supplier_name": "Karoo Ember Stationery",
+    "invoice_date": "2026-10-20",
+    "due_date": "2026-11-19",
+    "currency": "ZAR",
+    "subtotal": "500.00",
+    "vat_rate": "0.15",
+    "vat_amount": "75.00",
+    "total": "575.00",
+    "payment_status": "paid"
+  },
+  {
+    "invoice_number": "INV-005",
+    "supplier_name": "Mzansi Aloe Workshop",
+    "invoice_date": "2026-12-01",
+    "due_date": "2026-12-31",
+    "currency": "ZAR",
+    "subtotal": "10000.00",
+    "vat_rate": "0.15",
+    "vat_amount": "1500.00",
+    "total": "11500.00",
+    "payment_status": "unpaid"
+  }
+]

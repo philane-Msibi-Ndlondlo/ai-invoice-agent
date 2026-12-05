@@ -1,0 +1,2 @@
+class InvoiceNotFoundException(Exception):
+    pass
