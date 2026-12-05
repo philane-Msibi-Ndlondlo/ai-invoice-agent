@@ -1,0 +1,2 @@
+class OpenAIAPIModelNotFoundException(Exception):
+    pass

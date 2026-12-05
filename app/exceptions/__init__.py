@@ -1,1 +1,3 @@
 from .invoice_not_found import InvoiceNotFoundException
+from .openai_api_key_not_found import OpenAIAPIKeyNotFoundException
+from .openai_model_not_found import OpenAIAPIModelNotFoundException

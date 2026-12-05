@@ -9,7 +9,7 @@ from app.exceptions import InvoiceNotFoundException
 class InvoiceService:
 
     def __init__(self):
-        self.json_data = []
+        self.load_invoices()
 
     def load_invoices(self) -> None:
         """Load invoices from json file.
@@ -77,7 +77,7 @@ class InvoiceService:
 
         return unpaid_invoices
 
-    def calculate_invoice_total(self, invoice_number: str) -> Decimal:
+    def calculate_invoice_total(self, invoice_number: str) -> float:
         """Calculate invoice total.
 
             Args:
@@ -98,7 +98,7 @@ class InvoiceService:
             rounding=ROUND_HALF_UP
         )
 
-        return invoice_total
+        return float(invoice_total)
 
     def validate_invoice(self, invoice_number: str) -> list[Any]:
         """Validate the invoice using recorded and expected vat and total.

@@ -1,0 +1,2 @@
+class OpenAIAPIKeyNotFoundException(Exception):
+    pass
