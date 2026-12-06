@@ -2,6 +2,7 @@ from app.agents import InvoiceAgent
 from dotenv import load_dotenv
 import json
 from app.agents.langchain_invoice_agent import LangChainInvoiceAgent
+from app.agents.langgraph_invoice_agent import LangGraphInvoiceAgent
 
 if __name__ == '__main__':
 
@@ -12,9 +13,7 @@ if __name__ == '__main__':
 
     load_dotenv()
 
-    #ai_invoice_agent =InvoiceAgent()
-
-    ai_invoice_agent = LangChainInvoiceAgent()
+    ai_invoice_agent = LangGraphInvoiceAgent()
 
     while True:
         user_input = input('Ask me anything? ')
