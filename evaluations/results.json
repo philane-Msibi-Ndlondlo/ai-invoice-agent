@@ -1,0 +1,385 @@
+{
+  "run_timestamp": "2026-12-05T22:44:12.385536+00:00",
+  "models": [
+    "gpt-6.2-sol"
+  ],
+  "total_llm_requests": 6,
+  "results": [
+    {
+      "test_id": "EVAL-001",
+      "category": "general_knowledge",
+      "input": "What is VAT?",
+      "expected_tool_calls": [],
+      "expected_facts": [
+        "Value Added Tax"
+      ],
+      "forbidden_tools": [],
+      "setup_results": [],
+      "trace": {
+        "user_message": "What is VAT?",
+        "tool_calls": [],
+        "llm_requests": 1,
+        "execution_status": "completed",
+        "error": null,
+        "final_response": "VAT stands for **value-added tax**. It’s a consumption tax that businesses collect on many goods and services and pass on to the tax authority. The final customer typically bears the cost.\n\nOn an invoice, VAT is often shown separately. The **net amount** is the price before VAT, and the **gross amount** is the total including VAT. The rate depends on the country and what’s being sold."
+      },
+      "actual_response": "VAT stands for **value-added tax**. It’s a consumption tax that businesses collect on many goods and services and pass on to the tax authority. The final customer typically bears the cost.\n\nOn an invoice, VAT is often shown separately. The **net amount** is the price before VAT, and the **gross amount** is the total including VAT. The rate depends on the country and what’s being sold.",
+      "actual_tool_calls": [],
+      "cache_hits": 0,
+      "cache_misses": 0,
+      "llm_requests": 1,
+      "duration_seconds": 3.276098499947693,
+      "execution_status": "completed",
+      "error": null,
+      "model": "gpt-6.2-sol",
+      "failure_stage": null,
+      "case_duration_seconds": 3.29625583300367,
+      "total_llm_requests": 1
+    },
+    {
+      "test_id": "EVAL-002",
+      "category": "payment_status",
+      "input": "Has INV-002 been paid?",
+      "expected_tool_calls": [
+        {
+          "name": "check_payment_status",
+          "arguments": {
+            "invoice_number": "INV-002"
+          }
+        }
+      ],
+      "expected_facts": [
+        "INV-002",
+        "unpaid"
+      ],
+      "forbidden_tools": [],
+      "setup_results": [],
+      "trace": {
+        "user_message": "Has INV-002 been paid?",
+        "tool_calls": [
+          {
+            "tool_name": "check_payment_status",
+            "call_id": "call_fd7740a3ca6e4bc58c4b145536e4ba30",
+            "arguments": "{\"invoice_number\":\"INV-002\"}",
+            "result": {
+              "success": true,
+              "data": "unpaid"
+            },
+            "cache_hit": false,
+            "iteration": 1
+          }
+        ],
+        "llm_requests": 2,
+        "execution_status": "completed",
+        "error": null,
+        "final_response": "No, invoice INV-002 is unpaid."
+      },
+      "actual_response": "No, invoice INV-002 is unpaid.",
+      "actual_tool_calls": [
+        {
+          "tool_name": "check_payment_status",
+          "call_id": "call_fd7740a3ca6e4bc58c4b145536e4ba30",
+          "arguments": {
+            "invoice_number": "INV-002"
+          },
+          "result": {
+            "success": true,
+            "data": "unpaid"
+          },
+          "cache_hit": false,
+          "iteration": 1
+        }
+      ],
+      "cache_hits": 0,
+      "cache_misses": 1,
+      "llm_requests": 2,
+      "duration_seconds": 5.887403208005708,
+      "execution_status": "completed",
+      "error": null,
+      "model": "gpt-6.2-sol",
+      "failure_stage": null,
+      "case_duration_seconds": 5.8883260829607025,
+      "total_llm_requests": 2
+    },
+    {
+      "test_id": "EVAL-003",
+      "category": "sequential_tool_calling",
+      "input": "Find and validate all unpaid invoices.",
+      "expected_tool_calls": [
+        {
+          "name": "list_unpaid_invoices",
+          "arguments": {}
+        },
+        {
+          "name": "validate_invoice",
+          "arguments": {
+            "invoice_number": "INV-002"
+          }
+        },
+        {
+          "name": "validate_invoice",
+          "arguments": {
+            "invoice_number": "INV-003"
+          }
+        },
+        {
+          "name": "validate_invoice",
+          "arguments": {
+            "invoice_number": "INV-005"
+          }
+        }
+      ],
+      "expected_facts": [
+        "Three unpaid invoices",
+        "INV-002 is valid",
+        "INV-003 is invalid",
+        "INV-005 is valid",
+        "INV-003 has a R200 discrepancy"
+      ],
+      "forbidden_tools": [],
+      "setup_results": [],
+      "trace": {
+        "user_message": "Find and validate all unpaid invoices.",
+        "tool_calls": [
+          {
+            "tool_name": "list_unpaid_invoices",
+            "call_id": "call_55bd61849ecb4e05800e3f23e0535723",
+            "arguments": "{}",
+            "result": {
+              "success": true,
+              "data": [
+                {
+                  "invoice_number": "INV-002",
+                  "supplier_name": "Tembisa Copper Finch Studio",
+                  "invoice_date": "2026-11-02",
+                  "due_date": "2026-12-02",
+                  "currency": "ZAR",
+                  "subtotal": "2500.00",
+                  "vat_rate": "0.15",
+                  "vat_amount": "375.00",
+                  "total": "2875.00",
+                  "payment_status": "unpaid"
+                },
+                {
+                  "invoice_number": "INV-003",
+                  "supplier_name": "Highveld Indigo Cartons",
+                  "invoice_date": "2026-11-20",
+                  "due_date": "2026-12-20",
+                  "currency": "ZAR",
+                  "subtotal": "4000.00",
+                  "vat_rate": "0.15",
+                  "vat_amount": "600.00",
+                  "total": "4800.00",
+                  "payment_status": "unpaid"
+                },
+                {
+                  "invoice_number": "INV-005",
+                  "supplier_name": "Mzansi Aloe Workshop",
+                  "invoice_date": "2026-12-01",
+                  "due_date": "2026-12-31",
+                  "currency": "ZAR",
+                  "subtotal": "10000.00",
+                  "vat_rate": "0.15",
+                  "vat_amount": "1500.00",
+                  "total": "11500.00",
+                  "payment_status": "unpaid"
+                }
+              ]
+            },
+            "cache_hit": false,
+            "iteration": 1
+          },
+          {
+            "tool_name": "validate_invoice",
+            "call_id": "call_01fc7cff4ea64c74baf1d877201e5e2b",
+            "arguments": "{\"invoice_number\": \"INV-002\"}",
+            "result": {
+              "success": true,
+              "data": {
+                "invoice_number": "INV-002",
+                "is_valid": true,
+                "expected_vat": "375.00",
+                "recorded_vat": "375.00",
+                "expected_total": "2875.00",
+                "recorded_total": "2875.00",
+                "errors": []
+              }
+            },
+            "cache_hit": false,
+            "iteration": 2
+          },
+          {
+            "tool_name": "validate_invoice",
+            "call_id": "call_413bdc1c167c4773b8f1eb68f89a3ae8",
+            "arguments": "{\"invoice_number\": \"INV-003\"}",
+            "result": {
+              "success": true,
+              "data": {
+                "invoice_number": "INV-003",
+                "is_valid": false,
+                "expected_vat": "600.00",
+                "recorded_vat": "600.00",
+                "expected_total": "4600.00",
+                "recorded_total": "4800.00",
+                "errors": [
+                  "Recorded Total is greater than expected total."
+                ]
+              }
+            },
+            "cache_hit": false,
+            "iteration": 2
+          },
+          {
+            "tool_name": "validate_invoice",
+            "call_id": "call_b1a1464774334f86a47e87dce3375c4c",
+            "arguments": "{\"invoice_number\": \"INV-005\"}",
+            "result": {
+              "success": true,
+              "data": {
+                "invoice_number": "INV-005",
+                "is_valid": true,
+                "expected_vat": "1500.00",
+                "recorded_vat": "1500.00",
+                "expected_total": "11500.00",
+                "recorded_total": "11500.00",
+                "errors": []
+              }
+            },
+            "cache_hit": false,
+            "iteration": 2
+          }
+        ],
+        "llm_requests": 3,
+        "execution_status": "completed",
+        "error": null,
+        "final_response": "Found and validated **3 unpaid invoices**. Two passed validation, and one had a total discrepancy.\n\n| Invoice | Supplier | Recorded total (ZAR) | Expected total (ZAR) | Result |\n|---|---|---:|---:|---|\n| INV-002 | Tembisa Copper Finch Studio | 2,875.00 | 2,875.00 | Passed |\n| INV-003 | Highveld Indigo Cartons | 4,800.00 | 4,600.00 | Failed — recorded total is 200.00 too high |\n| INV-005 | Mzansi Aloe Workshop | 11,500.00 | 11,500.00 | Passed |\n\nVAT matched the expected amount on all three invoices. **Review INV-003 before payment.**"
+      },
+      "actual_response": "Found and validated **3 unpaid invoices**. Two passed validation, and one had a total discrepancy.\n\n| Invoice | Supplier | Recorded total (ZAR) | Expected total (ZAR) | Result |\n|---|---|---:|---:|---|\n| INV-002 | Tembisa Copper Finch Studio | 2,875.00 | 2,875.00 | Passed |\n| INV-003 | Highveld Indigo Cartons | 4,800.00 | 4,600.00 | Failed — recorded total is 200.00 too high |\n| INV-005 | Mzansi Aloe Workshop | 11,500.00 | 11,500.00 | Passed |\n\nVAT matched the expected amount on all three invoices. **Review INV-003 before payment.**",
+      "actual_tool_calls": [
+        {
+          "tool_name": "list_unpaid_invoices",
+          "call_id": "call_55bd61849ecb4e05800e3f23e0535723",
+          "arguments": {},
+          "result": {
+            "success": true,
+            "data": [
+              {
+                "invoice_number": "INV-002",
+                "supplier_name": "Tembisa Copper Finch Studio",
+                "invoice_date": "2026-11-02",
+                "due_date": "2026-12-02",
+                "currency": "ZAR",
+                "subtotal": "2500.00",
+                "vat_rate": "0.15",
+                "vat_amount": "375.00",
+                "total": "2875.00",
+                "payment_status": "unpaid"
+              },
+              {
+                "invoice_number": "INV-003",
+                "supplier_name": "Highveld Indigo Cartons",
+                "invoice_date": "2026-11-20",
+                "due_date": "2026-12-20",
+                "currency": "ZAR",
+                "subtotal": "4000.00",
+                "vat_rate": "0.15",
+                "vat_amount": "600.00",
+                "total": "4800.00",
+                "payment_status": "unpaid"
+              },
+              {
+                "invoice_number": "INV-005",
+                "supplier_name": "Mzansi Aloe Workshop",
+                "invoice_date": "2026-12-01",
+                "due_date": "2026-12-31",
+                "currency": "ZAR",
+                "subtotal": "10000.00",
+                "vat_rate": "0.15",
+                "vat_amount": "1500.00",
+                "total": "11500.00",
+                "payment_status": "unpaid"
+              }
+            ]
+          },
+          "cache_hit": false,
+          "iteration": 1
+        },
+        {
+          "tool_name": "validate_invoice",
+          "call_id": "call_01fc7cff4ea64c74baf1d877201e5e2b",
+          "arguments": {
+            "invoice_number": "INV-002"
+          },
+          "result": {
+            "success": true,
+            "data": {
+              "invoice_number": "INV-002",
+              "is_valid": true,
+              "expected_vat": "375.00",
+              "recorded_vat": "375.00",
+              "expected_total": "2875.00",
+              "recorded_total": "2875.00",
+              "errors": []
+            }
+          },
+          "cache_hit": false,
+          "iteration": 2
+        },
+        {
+          "tool_name": "validate_invoice",
+          "call_id": "call_413bdc1c167c4773b8f1eb68f89a3ae8",
+          "arguments": {
+            "invoice_number": "INV-003"
+          },
+          "result": {
+            "success": true,
+            "data": {
+              "invoice_number": "INV-003",
+              "is_valid": false,
+              "expected_vat": "600.00",
+              "recorded_vat": "600.00",
+              "expected_total": "4600.00",
+              "recorded_total": "4800.00",
+              "errors": [
+                "Recorded Total is greater than expected total."
+              ]
+            }
+          },
+          "cache_hit": false,
+          "iteration": 2
+        },
+        {
+          "tool_name": "validate_invoice",
+          "call_id": "call_b1a1464774334f86a47e87dce3375c4c",
+          "arguments": {
+            "invoice_number": "INV-005"
+          },
+          "result": {
+            "success": true,
+            "data": {
+              "invoice_number": "INV-005",
+              "is_valid": true,
+              "expected_vat": "1500.00",
+              "recorded_vat": "1500.00",
+              "expected_total": "11500.00",
+              "recorded_total": "11500.00",
+              "errors": []
+            }
+          },
+          "cache_hit": false,
+          "iteration": 2
+        }
+      ],
+      "cache_hits": 0,
+      "cache_misses": 4,
+      "llm_requests": 3,
+      "duration_seconds": 11.109450042014942,
+      "execution_status": "completed",
+      "error": null,
+      "model": "gpt-6.2-sol",
+      "failure_stage": null,
+      "case_duration_seconds": 11.112191915977746,
+      "total_llm_requests": 3
+    }
+  ]
+}

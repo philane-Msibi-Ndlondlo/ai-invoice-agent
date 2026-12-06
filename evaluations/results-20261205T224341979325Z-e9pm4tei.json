@@ -1,0 +1,40 @@
+{
+  "run_timestamp": "2026-12-05T22:43:41.979325+00:00",
+  "models": [
+    "gpt-6.2-sol"
+  ],
+  "total_llm_requests": 1,
+  "results": [
+    {
+      "test_id": "EVAL-001",
+      "category": "general_knowledge",
+      "input": "What is VAT?",
+      "expected_tool_calls": [],
+      "expected_facts": [
+        "Value Added Tax"
+      ],
+      "forbidden_tools": [],
+      "setup_results": [],
+      "trace": {
+        "user_message": "What is VAT?",
+        "tool_calls": [],
+        "llm_requests": 1,
+        "execution_status": "completed",
+        "error": null,
+        "final_response": "VAT stands for **Value Added Tax**. It’s a tax on goods and services. A VAT-registered seller typically collects it from the customer and remits it to the tax authority, after deducting any VAT it’s eligible to reclaim on business purchases.\n\nOn an invoice, **excluding VAT** means the price before tax, while **including VAT** means the price with tax added. The VAT rate depends on the country and what’s being sold."
+      },
+      "actual_response": "VAT stands for **Value Added Tax**. It’s a tax on goods and services. A VAT-registered seller typically collects it from the customer and remits it to the tax authority, after deducting any VAT it’s eligible to reclaim on business purchases.\n\nOn an invoice, **excluding VAT** means the price before tax, while **including VAT** means the price with tax added. The VAT rate depends on the country and what’s being sold.",
+      "actual_tool_calls": [],
+      "cache_hits": 0,
+      "cache_misses": 0,
+      "llm_requests": 1,
+      "duration_seconds": 4.90266287495615,
+      "execution_status": "completed",
+      "error": null,
+      "model": "gpt-6.2-sol",
+      "failure_stage": null,
+      "case_duration_seconds": 4.927326250006445,
+      "total_llm_requests": 1
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "source_timestamp": "2026-12-05T22:44:12.385536+00:00",
+  "agent_models": [
+    "gpt-6.2-sol"
+  ],
+  "agent_request_attempts": 6,
+  "cases": [
+    {
+      "test_id": "EVAL-001",
+      "category": "general_knowledge",
+      "execution_status": "completed",
+      "checks": {
+        "tool_selection": true,
+        "tool_arguments": true,
+        "forbidden_tools": true,
+        "response_present": true
+      },
+      "verdict": "needs_review",
+      "missing_calls": [],
+      "extra_calls": [],
+      "literal_fact_matches": [
+        {
+          "fact": "Value Added Tax",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "test_id": "EVAL-002",
+      "category": "payment_status",
+      "execution_status": "completed",
+      "checks": {
+        "tool_selection": true,
+        "tool_arguments": true,
+        "forbidden_tools": true,
+        "response_present": true
+      },
+      "verdict": "needs_review",
+      "missing_calls": [],
+      "extra_calls": [],
+      "literal_fact_matches": [
+        {
+          "fact": "INV-002",
+          "matched": true
+        },
+        {
+          "fact": "unpaid",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "test_id": "EVAL-003",
+      "category": "sequential_tool_calling",
+      "execution_status": "completed",
+      "checks": {
+        "tool_selection": true,
+        "tool_arguments": true,
+        "forbidden_tools": true,
+        "tool_sequence": true,
+        "response_present": true
+      },
+      "verdict": "needs_review",
+      "missing_calls": [],
+      "extra_calls": [],
+      "literal_fact_matches": [
+        {
+          "fact": "Three unpaid invoices",
+          "matched": false
+        },
+        {
+          "fact": "INV-002 is valid",
+          "matched": false
+        },
+        {
+          "fact": "INV-003 is invalid",
+          "matched": false
+        },
+        {
+          "fact": "INV-005 is valid",
+          "matched": false
+        },
+        {
+          "fact": "INV-003 has a R200 discrepancy",
+          "matched": false
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "completed": 3,
+    "deterministic_passed": 3,
+    "verdicts": {
+      "needs_review": 3
+    },
+    "judge_errors": 0
+  },
+  "source_file": "results.json",
+  "judge_model": null,
+  "comparison": {
+    "previous_judge": null,
+    "current_judge": null,
+    "changes": [],
+    "added": [],
+    "removed": [],
+    "baseline_file": "scores-blgslz9u.json"
+  }
+}

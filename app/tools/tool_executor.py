@@ -1,4 +1,5 @@
 import json
+import re
 
 from services.invoice_service import InvoiceService
 from app.exceptions import InvoiceNotFoundException
@@ -7,6 +8,7 @@ from app.exceptions import InvoiceNotFoundException
 class ToolExecutor:
 
     def __init__(self, invoice_service: InvoiceService) -> None:
+        self.backend_executed = False
         self.invoice_service = invoice_service
 
         self.tools = {
@@ -20,6 +22,7 @@ class ToolExecutor:
     def execute(self, tool_name: str, arguments: str) -> dict:
         """Execute a registered tool using JSON arguments."""
 
+        self.backend_executed = False
         if tool_name not in self.tools:
             return {
                 "success": False,
@@ -34,13 +37,13 @@ class ToolExecutor:
                 "error": "Invalid JSON arguments."
             }
 
-        if (
-            (not isinstance(parsed_arguments, dict)
-            or set(parsed_arguments) != {"invoice_number"}
-            or not isinstance(
-                parsed_arguments["invoice_number"], str
-            )) and tool_name != 'list_unpaid_invoices'
-        ):
+        if tool_name == "list_unpaid_invoices":
+            valid = parsed_arguments == {}
+        else:
+            valid = (isinstance(parsed_arguments, dict) and set(parsed_arguments) == {"invoice_number"}
+                     and isinstance(parsed_arguments["invoice_number"], str)
+                     and re.fullmatch(r"INV-[0-9]+", parsed_arguments["invoice_number"]) is not None)
+        if not valid:
             return {
                 "success": False,
                 "error": "Invalid tool arguments."
@@ -49,6 +52,7 @@ class ToolExecutor:
         function = self.tools[tool_name]
 
         try:
+            self.backend_executed = True
             result = function(**parsed_arguments)
 
             return {

@@ -1,0 +1,40 @@
+{
+  "run_timestamp": "2026-12-05T22:41:11.248904+00:00",
+  "models": [
+    "gpt-6.2-sol"
+  ],
+  "total_llm_requests": 1,
+  "results": [
+    {
+      "test_id": "EVAL-001",
+      "category": "general_knowledge",
+      "input": "What is VAT?",
+      "expected_tool_calls": [],
+      "expected_facts": [
+        "Value Added Tax"
+      ],
+      "forbidden_tools": [],
+      "setup_results": [],
+      "trace": {
+        "user_message": "What is VAT?",
+        "tool_calls": [],
+        "llm_requests": 1,
+        "execution_status": "api_error",
+        "error": "APIConnectionError",
+        "final_response": "APIConnectionError"
+      },
+      "actual_response": "APIConnectionError",
+      "actual_tool_calls": [],
+      "cache_hits": 0,
+      "cache_misses": 0,
+      "llm_requests": 1,
+      "duration_seconds": 0.03338979103136808,
+      "execution_status": "api_error",
+      "error": "APIConnectionError",
+      "model": "gpt-6.2-sol",
+      "failure_stage": "question",
+      "case_duration_seconds": 0.05709704203763977,
+      "total_llm_requests": 1
+    }
+  ]
+}

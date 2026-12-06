@@ -1,0 +1,74 @@
+{
+  "run_timestamp": "2026-12-06T00:08:38.053955+00:00",
+  "models": [
+    "gpt-6.2-sol"
+  ],
+  "total_llm_requests": 1,
+  "results": [
+    {
+      "test_id": "EVAL-002",
+      "category": "payment_status",
+      "input": "Has INV-002 been paid?",
+      "expected_tool_calls": [
+        {
+          "name": "check_payment_status",
+          "arguments": {
+            "invoice_number": "INV-002"
+          }
+        }
+      ],
+      "expected_facts": [
+        "INV-002",
+        "unpaid"
+      ],
+      "forbidden_tools": [],
+      "alternative_tool_paths": [
+        [
+          {
+            "name": "get_invoice",
+            "arguments": {
+              "invoice_number": "INV-002"
+            }
+          }
+        ]
+      ],
+      "setup_results": [],
+      "trace": {
+        "user_message": "Has INV-002 been paid?",
+        "tool_calls": [],
+        "llm_requests": 1,
+        "requests": [
+          {
+            "model": "gpt-6.2-sol",
+            "success": false,
+            "usage": null,
+            "seconds": 0.014136541984044015
+          }
+        ],
+        "execution_status": "api_error",
+        "error": "APIConnectionError",
+        "final_response": "APIConnectionError"
+      },
+      "actual_response": "APIConnectionError",
+      "actual_tool_calls": [],
+      "cache_hits": 0,
+      "cache_misses": 0,
+      "llm_requests": 1,
+      "duration_seconds": 0.03234287502709776,
+      "execution_status": "api_error",
+      "error": "APIConnectionError",
+      "model": "gpt-6.2-sol",
+      "failure_stage": "question",
+      "case_duration_seconds": 0.05858404200989753,
+      "total_llm_requests": 1
+    }
+  ],
+  "provenance": {
+    "dataset": "93c9338ec408915e9c84c5720ec2acf3fe15982bd847091e2fba14e9821e15ec",
+    "invoices": "cb0112b787af24d83ae5caf1239e8714ef65233fa79004b1dc3cdf54cb328e60",
+    "instructions": "975674034d5119af753c2ecc21f44671a80d4c26151181ccfcc16a71c7730e94",
+    "tools": "8befd56434d568a876e39532bfab9903763e6a09cc0a827f6ecf315c9b6fb76e",
+    "python": "3.13.15",
+    "openai": "3.65.0"
+  }
+}
