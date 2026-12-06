@@ -36,7 +36,7 @@ INVOICE_TOOLS = [
     {
         "type": "function",
         "name": "list_unpaid_invoices",
-        "description": "Lists all unpaid invoices.",
+        "description": "c.",
         "parameters": {
             "type": "object",
             "properties": {},

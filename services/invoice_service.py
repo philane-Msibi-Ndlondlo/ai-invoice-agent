@@ -98,7 +98,7 @@ class InvoiceService:
             rounding=ROUND_HALF_UP
         )
 
-        return float(invoice_total)
+        return invoice_total
 
     def validate_invoice(self, invoice_number: str) -> list[Any]:
         """Validate the invoice using recorded and expected vat and total.
